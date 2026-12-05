@@ -1,13 +1,38 @@
-import { Link } from 'react-router-dom';
-import { ShoppingBag, Star } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, ShoppingBag, Star } from 'lucide-react';
+import { useCart } from '../../context/cart-context.js';
 import { formatCurrency } from '../../utils/formatCurrency.js';
 
 export function ProductCard({ product, onAdd, index = 0 }) {
+  const navigate = useNavigate();
+  const { addItem } = useCart();
   const slug = product.slug || product.id;
+  const isSoldOut = typeof product.stock === 'number' && product.stock <= 0;
+
+  function addToCart() {
+    if (isSoldOut) {
+      return;
+    }
+
+    if (onAdd) {
+      onAdd(product);
+    } else {
+      addItem(product, 1);
+    }
+  }
+
+  function buyNow() {
+    if (isSoldOut) {
+      return;
+    }
+
+    addToCart();
+    navigate('/checkout');
+  }
 
   return (
     <article
-      className="group animate-fade-up"
+      className="group flex flex-col animate-fade-up"
       style={{ animationDelay: `${index * 70}ms` }}
     >
       <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sand">
@@ -36,21 +61,9 @@ export function ProductCard({ product, onAdd, index = 0 }) {
             </span>
           )}
         </div>
-
-        {onAdd && (
-          <button
-            type="button"
-            onClick={() => onAdd(product)}
-            disabled={product.stock <= 0}
-            className="absolute inset-x-4 bottom-16 flex translate-y-0 items-center justify-center gap-2 rounded-full bg-forest px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-ivory opacity-100 shadow-soft transition duration-300 disabled:cursor-not-allowed disabled:bg-ink/50 md:bottom-auto md:top-4 md:translate-y-[-140%] md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100"
-          >
-            <ShoppingBag className="size-3.5" aria-hidden="true" />
-            {product.stock > 0 ? 'Add to cart' : 'Sold out'}
-          </button>
-        )}
       </div>
 
-      <div className="px-1 pt-5">
+      <div className="flex flex-1 flex-col px-1 pt-5">
         <div className="flex items-start justify-between gap-4">
           <h3 className="font-display text-2xl font-semibold leading-tight text-forest">
             <Link to={`/shop/${slug}`} className="transition hover:text-forest-light">
@@ -76,6 +89,27 @@ export function ProductCard({ product, onAdd, index = 0 }) {
             {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}
           </p>
         )}
+
+        <div className="mt-auto flex items-center gap-2 pt-5">
+          <button
+            type="button"
+            onClick={addToCart}
+            disabled={isSoldOut}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-forest/20 bg-transparent px-3 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-forest transition hover:border-forest hover:bg-forest/5 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ShoppingBag className="size-3.5" aria-hidden="true" />
+            Add to cart
+          </button>
+          <button
+            type="button"
+            onClick={buyNow}
+            disabled={isSoldOut}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-forest px-3 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-ivory shadow-[0_14px_30px_-18px_rgba(34,4,33,0.95)] transition hover:-translate-y-0.5 hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+          >
+            {isSoldOut ? 'Sold out' : 'Buy now'}
+            {!isSoldOut && <ArrowRight className="size-3.5" aria-hidden="true" />}
+          </button>
+        </div>
       </div>
     </article>
   );
