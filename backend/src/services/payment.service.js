@@ -39,7 +39,7 @@ const providers = {
   cash_on_delivery: {
     label: 'Cash on delivery',
     prefix: 'COD',
-    instructions: 'Pay in cash when your oils are delivered to your door.',
+    instructions: 'Pay in cash when your order is delivered to your door.',
   },
 };
 

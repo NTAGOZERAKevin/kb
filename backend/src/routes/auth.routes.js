@@ -3,6 +3,8 @@ import { body } from 'express-validator';
 import {
   changePassword,
   getCurrentUser,
+  googleCallback,
+  googleRedirect,
   login,
   logout,
   register,
@@ -107,6 +109,10 @@ const changePasswordValidation = [
 
 router.post('/register', authLimiter, registerValidation, validate, register);
 router.post('/login', authLimiter, loginValidation, validate, login);
+// "Continue with Google": the button links to /auth/google, Google returns the
+// browser to /auth/google/callback, and the API sets the usual auth cookie.
+router.get('/google', googleRedirect);
+router.get('/google/callback', googleCallback);
 router.post('/logout', logout);
 router.get('/me', protect, getCurrentUser);
 router.patch('/profile', protect, profileValidation, validate, updateProfile);

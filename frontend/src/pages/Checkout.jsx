@@ -242,7 +242,7 @@ export default function Checkout() {
           Thank you, {placedOrder.customer.name.split(' ')[0]}.
         </h1>
         <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-ink/55">
-          Your oils are being prepared with care. We will contact you on{' '}
+          Your order is being prepared with care. We will contact you on{' '}
           {placedOrder.customer.phone || placedOrder.customer.email} to confirm delivery.
         </p>
 
@@ -291,8 +291,8 @@ export default function Checkout() {
         <div className="mx-auto mt-4 max-w-sm">
           {placedOrder.paymentMethod === 'cash_on_delivery' ? (
             <p className="rounded-[2rem] border border-forest/10 bg-card p-5 text-left text-sm leading-6 text-ink/55">
-              Keep {formatCurrency(placedOrder.total)} ready. You will pay in cash when your oils
-              arrive.
+              Keep {formatCurrency(placedOrder.total)} ready. You will pay in cash when your
+              order arrives.
             </p>
           ) : placedOrder.paymentStatus === 'paid' ? (
             <p className="rounded-[2rem] border border-emerald-200 bg-emerald-50 p-5 text-left text-sm font-semibold text-emerald-700">
@@ -350,7 +350,7 @@ export default function Checkout() {
     return (
       <section className="mx-auto max-w-2xl px-4 py-24 text-center">
         <h1 className="font-display text-4xl font-medium text-forest">Nothing to check out yet.</h1>
-        <p className="mt-3 text-sm text-ink/55">Add a few oils to your cart first.</p>
+        <p className="mt-3 text-sm text-ink/55">Add a few products to your cart first.</p>
         <Button to="/shop" className="mt-6">
           Browse the collection
         </Button>
@@ -474,8 +474,8 @@ export default function Checkout() {
                 Shipping method
               </h2>
               <p className="mt-2 max-w-md text-xs leading-6 text-ink/45">
-                Choose how you want your oils delivered. Availability and fees update your order
-                summary instantly.
+                Choose how you want your order delivered. Availability and fees update your
+                order summary instantly.
               </p>
 
               {fieldErrors.shippingMethod && (

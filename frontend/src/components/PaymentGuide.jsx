@@ -2,8 +2,8 @@ import { Banknote, CreditCard, ShieldCheck, Smartphone, Wallet } from 'lucide-re
 import { siteConfig } from '../config/site.js';
 import { formatCurrency } from '../utils/formatCurrency.js';
 
-const MOMO_DIAL = '*182*8*1*007795#';
-const MERCHANT_NUMBER = '0780 427 117';
+const MOMO_DIAL = '*182*8*1*2379550*RWF#';
+const MERCHANT_NUMBER = '0785 269 934';
 
 const GUIDES = {
   mtn_momo: {
@@ -20,7 +20,7 @@ const GUIDES = {
       `Enter the reference “${siteConfig.name}”.`,
       `Confirm the payment to ${MERCHANT_NUMBER} and keep the confirmation SMS.`,
     ],
-    note: 'Our team checks your payment and confirms the order before your oils are dispatched.',
+    note: 'Our team checks your payment and confirms the order before it is dispatched.',
   },
   airtel_money: {
     title: 'How to pay with Airtel Money',
@@ -47,7 +47,7 @@ const GUIDES = {
       { label: 'Accepted', value: 'Visa · Mastercard · AMEX' },
     ],
     steps: [
-      'Place your order to reserve your oils — you will get an order number.',
+      'Place your order to reserve your items — you will get an order number.',
       'Tap “Pay now” on the confirmation screen to open the secure Pesapal page.',
       'Enter your card number, expiry date and CVV on the Pesapal page.',
       'Approve the one-time code (OTP) sent by your bank, then keep the receipt.',
@@ -63,7 +63,7 @@ const GUIDES = {
       { label: 'Accepted', value: 'Visa · Mastercard · Mobile money' },
     ],
     steps: [
-      'Place your order to reserve your oils — you will get an order number.',
+      'Place your order to reserve your items — you will get an order number.',
       'Tap “Pay now” on the confirmation screen to open the secure Pesapal page.',
       'Choose card or mobile money and follow the prompts.',
       'Keep the receipt — our team checks your payment before dispatch.',
@@ -79,7 +79,7 @@ const GUIDES = {
       { label: 'Reference', value: siteConfig.name },
     ],
     steps: [
-      'Place your order to reserve your oils — you will get an order number.',
+      'Place your order to reserve your items — you will get an order number.',
       'Tap “Pay with Flutterwave” on the confirmation screen.',
       'Choose card or mobile money on Flutterwave’s secure page and approve the payment.',
       'You return here automatically and your order is confirmed the moment the payment succeeds.',
@@ -95,7 +95,7 @@ const GUIDES = {
     ],
     steps: [
       'Place your order — no payment is needed now.',
-      'Keep the exact amount ready when your oils arrive.',
+      'Keep the exact amount ready when your order arrives.',
       'Our rider confirms the order with you by phone before delivery.',
     ],
     note: 'Please have the exact total ready; our riders may not carry change.',

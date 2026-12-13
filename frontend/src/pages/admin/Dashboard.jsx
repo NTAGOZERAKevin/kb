@@ -130,7 +130,7 @@ export default function Dashboard() {
               {greetingForHour(now.getHours())}
             </p>
             <h1 className="mt-3 font-display text-4xl font-medium leading-tight sm:text-5xl">
-              {firstName}, here is your glow report.
+              {firstName}, here is your store report.
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-7 text-ivory/60">
               {data.pendingOrders > 0
@@ -216,7 +216,7 @@ export default function Dashboard() {
           icon={Users}
           label="Customers"
           value={data.customers}
-          hint="Registered beauty lovers"
+                        hint="Registered shoppers"
           accent="#7b5a7a"
           delay={180}
         />

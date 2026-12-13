@@ -69,6 +69,14 @@ export const env = Object.freeze({
     model: process.env.ASSISTANT_MODEL || 'glm-4-flash',
     isConfigured: Boolean(process.env.ASSISTANT_API_KEY || process.env.ZAI_API_KEY),
   },
+  google: {
+    clientId: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    redirectUri:
+      process.env.GOOGLE_REDIRECT_URI ||
+      `http://localhost:${port}/api/v1/auth/google/callback`,
+    isConfigured: Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
+  },
   paymentMode: process.env.PAYMENT_MODE || 'mock',
   flutterwave: {
     secretKey: process.env.FLUTTERWAVE_SECRET_KEY,

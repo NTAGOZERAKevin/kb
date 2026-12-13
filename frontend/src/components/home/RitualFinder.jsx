@@ -4,12 +4,9 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  Moon,
   RotateCcw,
   ShoppingBag,
   Sparkles,
-  Sun,
-  Sunrise,
 } from 'lucide-react';
 import { featuredProducts } from '../../data/homeContent.js';
 import { useCart } from '../../context/cart-context.js';
@@ -21,37 +18,43 @@ const steps = [
   {
     key: 'need',
     eyebrow: 'Step one',
-    question: 'What does your skin need most?',
-    hint: 'Choose the ritual you are drawn to right now.',
+    question: 'What are you shopping for?',
+    hint: 'Pick a department to narrow things down.',
     options: [
-      { value: 'Face Care', label: 'A calm, balanced glow', detail: 'Face care' },
-      { value: 'Hair Care', label: 'Stronger, healthier hair', detail: 'Hair care' },
-      { value: 'Body Care', label: 'Deep, lasting moisture', detail: 'Body care' },
-      { value: 'Gift Sets', label: 'A gift for someone', detail: 'Gift sets' },
+      { value: 'Electronics', label: 'Tech and gadgets', detail: 'Electronics' },
+      { value: "Women's Bags", label: 'A bag or tote', detail: "Women's bags" },
+      { value: 'Shoes', label: 'Shoes', detail: 'Everyday and occasion' },
+      { value: 'Face Care', label: 'Beauty and oils', detail: 'Face, hair and body' },
     ],
   },
   {
     key: 'moment',
     eyebrow: 'Step two',
-    question: 'When does your ritual happen?',
-    hint: 'We match the blend to the pace of your day.',
+    question: 'Who is it for?',
+    hint: 'We match the pick to the occasion.',
     options: [
-      { value: 0, label: 'First light', detail: 'Morning ritual', icon: Sunrise },
-      { value: 1, label: 'Golden hour', detail: 'Evening wind-down', icon: Sun },
-      { value: 2, label: 'Once a week', detail: 'Slow Sunday', icon: Moon },
+      { value: 0, label: 'A gift', detail: 'For someone special' },
+      { value: 1, label: 'For myself', detail: 'A little treat' },
+      { value: 2, label: 'For the home', detail: 'Something shared' },
     ],
   },
   {
     key: 'finish',
     eyebrow: 'Step three',
-    question: 'How should it feel on skin?',
-    hint: 'Texture matters as much as the scent.',
+    question: 'What is your budget?',
+    hint: 'We keep the recommendation within range.',
     options: [
-      { value: 0, label: 'Light and dewy', detail: 'Absorbs in seconds' },
-      { value: 1, label: 'Rich and cushioned', detail: 'A little goes far' },
-      { value: 2, label: 'Soft and silky', detail: 'Weightless finish' },
+      { value: 0, label: 'Under RWF 25,000', detail: 'Everyday finds' },
+      { value: 1, label: 'RWF 25,000 – 75,000', detail: 'A step up' },
+      { value: 2, label: 'RWF 75,000 and above', detail: 'Premium picks' },
     ],
   },
+];
+
+const budgetRanges = [
+  { min: 0, max: 25000 },
+  { min: 25000, max: 75000 },
+  { min: 75000, max: Number.POSITIVE_INFINITY },
 ];
 
 export function RitualFinder() {
@@ -90,8 +93,15 @@ export function RitualFinder() {
 
     const pool = products.filter((product) => product.category === answers.need);
     const source = pool.length > 0 ? pool : products;
-    const offset = ((answers.moment || 0) + (answers.finish || 0)) % source.length;
-    return source[offset] || null;
+    const range = budgetRanges[answers.finish];
+    const affordable = range
+      ? source.filter(
+          (product) => product.price >= range.min && product.price <= range.max,
+        )
+      : [];
+    const candidates = affordable.length > 0 ? affordable : source;
+    const offset = (answers.moment || 0) % candidates.length;
+    return candidates[offset] || null;
   }, [isComplete, products, answers]);
 
   function selectOption(value) {
@@ -119,14 +129,14 @@ export function RitualFinder() {
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
               <Sparkles className="size-3.5" aria-hidden="true" />
-              Ritual finder
+              Gift finder
             </p>
             <h2 className="mt-6 font-display text-4xl font-medium leading-tight sm:text-5xl">
-              Three questions. One perfect bottle.
+              Three questions. One perfect pick.
             </h2>
             <p className="mt-4 text-sm leading-7 text-ivory/55">
-              Answer a few quick questions and we will match you with the blend your skin
-              is asking for.
+              Answer a few quick questions and we will match you with something you will
+              love, from tech and fashion to beauty and home.
             </p>
           </Reveal>
         </div>
@@ -154,17 +164,16 @@ export function RitualFinder() {
                 <h3 className="mt-8 font-display text-3xl font-medium leading-tight sm:text-4xl">
                   {recommendation ? (
                     <>
-                      Meet your new ritual:
+                      Meet your next favourite:
                       <span className="block italic text-gold">{recommendation.name}</span>
                     </>
                   ) : (
-                    'Your ritual is almost ready.'
+                    'Your pick is almost ready.'
                   )}
                 </h3>
                 <p className="mt-4 max-w-md text-sm leading-7 text-ivory/60">
-                  A {answers.need?.toLowerCase()} blend chosen for the way you like to
-                  unwind. Use it consistently for a few weeks and let your skin do the
-                  talking.
+                  A {answers.need?.toLowerCase()} pick chosen for your budget. Add it to
+                  your cart, or keep browsing to compare a few more options.
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-3">
@@ -316,10 +325,10 @@ export function RitualFinder() {
                   <Sparkles className="size-6 animate-float" aria-hidden="true" />
                 </span>
                 <p className="mt-5 font-display text-2xl italic text-ivory/70">
-                  Your ritual appears here.
+                  Your next favourite appears here.
                 </p>
                 <p className="mt-2 max-w-56 text-xs leading-6 text-ivory/40">
-                  Answer the three questions and we will reveal the bottle made for you.
+                  Answer the three questions and we will reveal a product chosen for you.
                 </p>
               </div>
             )}

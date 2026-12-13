@@ -53,7 +53,7 @@ export function ReviewsSection() {
               From our community
             </p>
             <h2 className="mt-4 max-w-lg font-display text-4xl font-medium leading-tight sm:text-5xl">
-              Real rituals. Real glow.
+              Real customers. Real love.
             </h2>
           </Reveal>
           <Reveal delay={120} className="flex items-center gap-4">
@@ -86,8 +86,8 @@ export function ReviewsSection() {
             <div className="grid gap-0 lg:grid-cols-[0.8fr_1.2fr]">
               <div className="relative min-h-48 overflow-hidden bg-forest-dark/40 lg:min-h-full">
                 <img
-                  src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80"
-                  alt="Botanical oil ritual"
+                  src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+                  alt="A happy shopper with her new purchases"
                   loading="lazy"
                   className="absolute inset-0 size-full object-cover opacity-70"
                 />
@@ -173,7 +173,7 @@ export function ReviewsSection() {
         <Reveal delay={220} className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
             { value: '98%', label: 'Would recommend to a friend' },
-            { value: '1–2 min', label: 'Average absorption time' },
+            { value: '1–2 days', label: 'Average delivery time' },
             { value: '24h', label: 'Support reply time' },
           ].map((stat) => (
             <div

@@ -6,15 +6,15 @@ import { ApiError } from '../utils/ApiError.js';
 
 const STORE = {
   name: 'Sharon Glow Boutique',
-  tagline: 'Nourish your natural glow.',
+  tagline: 'Everything you love, delivered.',
   description:
-    'Small-batch, cold-pressed beauty oils made for radiant skin, healthy hair, and everyday rituals.',
+    'A trusted online store for electronics, women\'s bags, shoes, fashion, beauty oils, home essentials and much more.',
   location: 'Kigali, Rwanda',
   address: 'KN 82 St, Downtown Kigali, Rwanda',
-  email: 'hello@sharonglowboutique.com',
-  phone: '+250 780 427 117',
-  momoMerchantNumber: '0780 427 117',
-  momoDial: '*182*8*1*007795#',
+  email: 'butareshallon18@gmail.com',
+  phone: '+250 785 269 934',
+  momoMerchantNumber: '0785 269 934',
+  momoDial: '*182*8*1*2379550*RWF#',
   airtelDial: '*500#',
   currency: 'RWF',
   freeDeliveryThreshold: 50000,
@@ -107,10 +107,10 @@ function paymentLines() {
 }
 
 function systemPrompt({ products, zones }) {
-  return `You are the customer assistant for ${STORE.name}, a small-batch beauty oil boutique in ${STORE.location}.
+  return `You are the customer assistant for ${STORE.name}, an online store in ${STORE.location}.
 
 Your job:
-- Answer any question a visitor has about this website, its oils, delivery, payment, accounts and orders.
+- Answer any question a visitor has about this website, its products, delivery, payment, accounts and orders.
 - Be warm, brief and practical. Two to four short sentences, or a short list when comparing options or giving steps.
 - Only use the shop facts below. Never invent products, prices, discounts, delivery fees, delivery times, opening hours or policies. If something is not in the facts, say you are not sure and point to ${STORE.email} or ${STORE.phone}.
 
@@ -123,22 +123,22 @@ Style:
 
 Brand and products:
 - ${STORE.name} — ${STORE.tagline} ${STORE.description}
-- Everything is made in small batches in ${STORE.location} and sold through this website; categories are Face Care, Hair Care, Body Care and Gift Sets.
+- Everything is sold through this website in ${STORE.location}; departments include Electronics, Phones & Tablets, Computers & Accessories, Audio & Headphones, Women's Bags, Shoes, Women's Fashion, Men's Fashion, Watches & Jewelry, Beauty & Oils, Home & Living, Kitchen & Dining and more.
 - Prices are in ${STORE.currency}. Delivery is free for orders of ${formatPrice(STORE.freeDeliveryThreshold)} and above.
-- When someone describes a skin, hair or scent preference, recommend one or two matching oils from the catalogue, with the price and whether it is in stock, and say briefly why.
-- Never claim an oil cures, treats or heals a medical condition. For skin or scalp problems, suggest a dermatologist for anything serious.
+- When someone describes what they are looking for, recommend one or two matching products from the catalogue, with the price and whether it is in stock, and say briefly why.
+- Never claim a product cures, treats or heals a medical condition. For health problems, suggest a qualified professional for anything serious.
 
 Website pages and accounts:
-- Home (/) shows featured oils, the story, reviews and the visit section.
-- Shop (/shop) lists every oil and filters by category. Each oil has its own page with description, benefits and reviews.
-- Cart (/cart) holds chosen oils; Checkout (/checkout) collects delivery details and payment method. Signing in is required to check out.
+- Home (/) shows featured products, the story, reviews and the visit section.
+- Shop (/shop) lists every product and filters by category. Each product has its own page with description, benefits and reviews.
+- Cart (/cart) holds chosen products; Checkout (/checkout) collects delivery details and payment method. Signing in is required to check out.
 - Orders (/orders) shows order history and live status once signed in. Profile (/profile) holds name, phone and delivery address, and lets customers change their password.
 - Sign in at /login and create an account at /register. There is no automated password reset yet: if a customer forgot their password, they should write to ${STORE.email} or call ${STORE.phone}.
 - To track an order: sign in, open Orders, and check the status and history of the most recent order. Order numbers start with SGB-.
 
 Ordering steps:
-- Browse the shop, add oils to the cart, sign in or create an account, fill in the delivery address and phone number at checkout, choose a delivery option and a payment method, apply a discount code if they have one, then place the order.
-- Stock is limited: the cart cannot contain more of an oil than is in stock, and express delivery is limited to four items.
+- Browse the shop, add products to the cart, sign in or create an account, fill in the delivery address and phone number at checkout, choose a delivery option and a payment method, apply a discount code if they have one, then place the order.
+- Stock is limited: the cart cannot contain more of a product than is in stock, and express delivery is limited to four items.
 - Order statuses: pending (just placed, waiting for the team to confirm payment), confirmed (payment checked), preparing (being packed), delivered, cancelled.
 
 Delivery:
@@ -222,7 +222,7 @@ export async function askAssistant(messages) {
   if (!env.assistant.isConfigured) {
     throw new ApiError(
       503,
-      'Our assistant is taking a short break. Email hello@sharonglowboutique.com and we will help you right away.',
+      'Our assistant is taking a short break. Email butareshallon18@gmail.com and we will help you right away.',
     );
   }
 

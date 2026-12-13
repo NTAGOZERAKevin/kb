@@ -1,11 +1,11 @@
 export const siteConfig = {
   name: 'Sharon Glow Boutique',
   shortName: 'SGB',
-  tagline: 'Nourish your natural glow.',
+  tagline: 'Everything you love, delivered.',
   description:
-    'Small-batch, cold-pressed beauty oils made for radiant skin, healthy hair, and everyday rituals.',
-  email: 'hello@sharonglowboutique.com',
-  phone: '+250 780 427 117',
+    'Shop electronics, women\'s bags, shoes, fashion, beauty oils, home essentials and more, all delivered across Rwanda.',
+  email: 'butareshallon18@gmail.com',
+  phone: '+250 785 269 934',
   location: 'Kigali, Rwanda',
   // The map and the "Get directions" button both use `mapQuery`.
   address: 'KN 82 St, Downtown Kigali, Rwanda',

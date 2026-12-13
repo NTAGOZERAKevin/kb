@@ -5,15 +5,15 @@ import { LoginForm } from './LoginForm.jsx';
 import { SignUpForm } from './SignUpForm.jsx';
 
 /**
- * Split sign-in card: the plum ritual panel on the left, the form on the right.
+ * Split sign-in card: the plum brand panel on the left, the form on the right.
  * Used both by the global sign-in modal and by the /admin gate.
  */
 export function SignInCard({
-  eyebrow = 'The Sharon Glow ritual',
+  eyebrow = 'The Sharon Glow experience',
   heading = 'Welcome Back!',
   subheading = 'Sign in to continue to your account',
   signUpHeading = 'Create your account',
-  signUpSubheading = 'A little more ease, a little more glow — start by telling us who you are.',
+  signUpSubheading = 'A little more ease, a little more choice — start by telling us who you are.',
   idPrefix = 'sign-in',
   redirectTo,
   onSuccess,
@@ -118,8 +118,8 @@ export function SignInCard({
         </div>
 
         <p className="relative max-w-[16rem] font-display text-[1.7rem] font-medium leading-[1.15] text-ivory lg:text-[1.95rem]">
-          A slower kind of beauty, made from the{' '}
-          <span className="italic text-gold-light">good stuff.</span>
+          Everything you love, gathered in{' '}
+          <span className="italic text-gold-light">one place.</span>
         </p>
       </aside>
 

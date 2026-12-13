@@ -70,13 +70,13 @@ export function FeaturedSection() {
               The collection
             </p>
             <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-forest sm:text-5xl">
-              Bottled nourishment.
+              This week&apos;s favourites.
             </h2>
           </Reveal>
           <Reveal delay={100} className="max-w-sm">
             <p className="text-sm leading-7 text-ink/55">
-              Each blend is created with a clear purpose and a short list of ingredients
-              your skin can recognise.
+              Hand-picked tech, fashion, beauty and home essentials our customers keep
+              coming back for.
             </p>
             <Link
               to="/shop"

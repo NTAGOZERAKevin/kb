@@ -509,7 +509,7 @@ export default function AdminProducts() {
                   value={form.benefits}
                   onChange={handleChange}
                   rows={2}
-                  placeholder="Deeply hydrating, Evens skin tone, Fast-absorbing"
+                  placeholder="Long battery life, Gift-ready packaging, Fast delivery"
                   className="w-full rounded-2xl border border-forest/15 bg-card px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/15"
                 />
                 <span className="mt-1.5 block text-xs text-ink/45">

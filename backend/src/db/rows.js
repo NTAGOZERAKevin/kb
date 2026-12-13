@@ -23,6 +23,7 @@ export function mapUser(document, { includePassword = false } = {}) {
     ...(includePassword ? { password: document.password } : {}),
     role: document.role,
     ...(document.phone ? { phone: document.phone } : {}),
+    ...(document.avatar ? { avatar: document.avatar } : {}),
     ...(document.address ? { address: document.address } : {}),
     isActive: document.isActive,
     ...(document.lastLogin ? { lastLogin: document.lastLogin } : {}),

@@ -49,8 +49,8 @@ export default function Cart() {
         </span>
         <h1 className="mt-6 font-display text-4xl font-medium text-forest">Your cart is empty.</h1>
         <p className="mt-3 max-w-md text-sm leading-7 text-ink/55">
-          A little glow is waiting. Browse the collection and add the oils your ritual has
-          been missing.
+          A little something is waiting. Browse the collection and add the products you
+          have been looking for.
         </p>
         <Button to="/shop" size="lg" className="mt-8">
           Explore the collection
@@ -66,7 +66,7 @@ export default function Cart() {
         <Reveal>
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-clay">Your bag</p>
           <h1 className="mt-3 font-display text-4xl font-medium text-forest sm:text-5xl">
-            {count} item{count === 1 ? '' : 's'} for your ritual.
+            {count} item{count === 1 ? '' : 's'} in your cart.
           </h1>
         </Reveal>
 

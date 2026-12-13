@@ -17,12 +17,21 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+// bcryptjs is pure JavaScript, so cost 12 can take several seconds on slower
+// machines and makes sign-in appear to hang. Cost 10 is still a strong work
+// factor and keeps interactive sign-in fast.
+const BCRYPT_ROUNDS = 10;
+
 export function hashPassword(password) {
-  return bcrypt.hash(password, 12);
+  return bcrypt.hash(password, BCRYPT_ROUNDS);
 }
 
 export function verifyPassword(candidatePassword, passwordHash) {
   return bcrypt.compare(candidatePassword, passwordHash);
+}
+
+export function passwordNeedsRehash(passwordHash) {
+  return bcrypt.getRounds(passwordHash) !== BCRYPT_ROUNDS;
 }
 
 export const User = {
@@ -38,11 +47,38 @@ export const User = {
       name,
       email: normalizeEmail(email),
       password: await hashPassword(password),
+      googleId: null,
+      avatar: null,
       role,
       phone: phone || null,
       address: null,
       isActive,
       lastLogin: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    await users().insertOne(document);
+
+    return mapUser(document);
+  },
+
+  // Accounts created through Google have no password: they can only sign in
+  // with Google, and a password can still be set later from the profile page.
+  async createGoogleUser({ name, email, googleId, avatar = null }) {
+    const now = new Date();
+    const document = {
+      _id: randomUUID(),
+      name,
+      email: normalizeEmail(email),
+      password: null,
+      googleId,
+      avatar,
+      role: 'customer',
+      phone: null,
+      address: null,
+      isActive: true,
+      lastLogin: now,
       createdAt: now,
       updatedAt: now,
     };
@@ -66,6 +102,36 @@ export const User = {
     const user = await users().findOne({ _id: id });
 
     return mapUser(user, { includePassword: withPassword });
+  },
+
+  async findByGoogleId(googleId) {
+    if (!googleId) {
+      return null;
+    }
+
+    const user = await users().findOne({ googleId });
+
+    return mapUser(user);
+  },
+
+  async linkGoogleAccount(id, { googleId, avatar }) {
+    if (!isUuid(id)) {
+      return null;
+    }
+
+    const updated = await users().findOneAndUpdate(
+      { _id: id },
+      {
+        $set: {
+          googleId,
+          ...(avatar ? { avatar } : {}),
+          updatedAt: new Date(),
+        },
+      },
+      { returnDocument: 'after' },
+    );
+
+    return mapUser(updated);
   },
 
   async updateProfile(id, { name, phone, address }) {

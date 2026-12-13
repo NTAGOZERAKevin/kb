@@ -10,7 +10,7 @@ function CategoryCard({ category, index }) {
   return (
     <Reveal delay={index * 110} className="h-full">
       <Link
-        to={`/shop?category=${encodeURIComponent(category.name)}`}
+        to={`/shop?category=${encodeURIComponent(category.filter || category.name)}`}
         className={`group block h-full ${index === 1 ? 'md:translate-y-8' : ''}`}
         aria-label={`Shop ${category.name}`}
       >
@@ -46,7 +46,7 @@ function CategoryCard({ category, index }) {
               </p>
               <span className="mt-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
                 <span className="h-px w-6 bg-gold transition-all duration-300 group-hover:w-12" />
-                Shop the ritual
+                Shop the department
               </span>
             </div>
           </div>
@@ -62,10 +62,10 @@ export function CategoriesSection() {
       <div className="grid gap-6 lg:grid-cols-[1fr_0.7fr] lg:items-end">
         <Reveal>
           <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-clay">
-            A ritual for every part of you
+            Shop by department
           </p>
           <h2 className="mt-4 max-w-xl font-display text-4xl font-medium leading-[1.05] text-forest sm:text-5xl">
-            Everyday care, elevated by nature.
+            One store, everything you love.
           </h2>
         </Reveal>
         <Reveal
@@ -73,8 +73,8 @@ export function CategoriesSection() {
           as="p"
           className="max-w-md text-sm leading-7 text-ink/55 lg:justify-self-end"
         >
-          Simple, considered formulas that turn a few quiet minutes into something you
-          look forward to. Move your cursor over each ritual to explore it.
+          From tech and fashion to beauty and home, discover carefully selected
+          products for every part of your day. Pick a department to start shopping.
         </Reveal>
       </div>
 

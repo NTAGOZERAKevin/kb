@@ -7,12 +7,14 @@ export const authService = {
   },
 
   async login(credentials) {
-    const response = await api.post('/auth/login', credentials);
+    // Password hashing runs on the API, so allow more time than the default
+    // request timeout before the form reports a failure.
+    const response = await api.post('/auth/login', credentials, { timeout: 30000 });
     return response.data.data.user;
   },
 
   async register(payload) {
-    const response = await api.post('/auth/register', payload);
+    const response = await api.post('/auth/register', payload, { timeout: 30000 });
     return response.data.data.user;
   },
 

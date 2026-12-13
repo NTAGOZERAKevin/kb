@@ -1,29 +1,29 @@
-import { Leaf, Sparkles, Sun } from 'lucide-react';
+import { BadgeCheck, Sparkles, Truck } from 'lucide-react';
 import { AnimatedNumber } from '../ui/AnimatedNumber.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
 
 const values = [
   {
-    icon: Leaf,
-    title: 'Short ingredient lists',
-    description: 'Only botanicals we can name, pronounce, and explain.',
+    icon: BadgeCheck,
+    title: 'Quality you can trust',
+    description: 'Every product is checked before it is listed and packed.',
   },
   {
     icon: Sparkles,
-    title: 'Blended in small batches',
-    description: 'Freshly made in limited quantities, never mass produced.',
+    title: 'One store, endless choices',
+    description: 'Electronics, fashion, bags, shoes, beauty and home in one cart.',
   },
   {
-    icon: Sun,
-    title: 'Made for real rituals',
-    description: 'Simple steps that fit into a busy, everyday life.',
+    icon: Truck,
+    title: 'Delivered with care',
+    description: 'Fast delivery across Kigali and beyond, with live order updates.',
   },
 ];
 
 const milestones = [
-  { value: 100, suffix: '%', label: 'Botanical oils' },
-  { value: 12, suffix: '', label: 'Signature blends' },
-  { value: 2400, suffix: '+', label: 'Rituals delivered' },
+  { value: 27, suffix: '', label: 'Departments' },
+  { value: 5000, suffix: '+', label: 'Products' },
+  { value: 2400, suffix: '+', label: 'Orders delivered' },
 ];
 
 export function StorySection() {
@@ -35,8 +35,8 @@ export function StorySection() {
           <Reveal className="relative">
             <div className="group relative overflow-hidden rounded-[2.5rem]">
               <img
-                src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=85"
-                alt="Botanical ingredients and beauty oils prepared by hand"
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85"
+                alt="Inside the Sharon Glow Boutique store"
                 loading="lazy"
                 className="aspect-[4/5] size-full object-cover transition duration-[1.4s] ease-out group-hover:scale-105"
               />
@@ -45,8 +45,8 @@ export function StorySection() {
 
             <div className="absolute -bottom-7 -right-2 w-40 overflow-hidden rounded-[1.5rem] border-4 border-surface shadow-soft sm:-right-8 sm:w-48">
               <img
-                src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=600&q=80"
-                alt="A finished bottle of botanical body oil"
+                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+                alt="Wireless headphones from the electronics collection"
                 loading="lazy"
                 className="aspect-square w-full object-cover"
               />
@@ -63,17 +63,17 @@ export function StorySection() {
                   </defs>
                   <text className="fill-forest/70 text-[8.5px] font-bold uppercase">
                     <textPath href="#story-badge-circle">
-                      Hand blended · Kigali · Since 2019 ·
+                      Curated · Kigali · Since 2019 ·
                     </textPath>
                   </text>
                 </svg>
-                <Leaf className="size-5 text-clay" aria-hidden="true" />
+                <Sparkles className="size-5 text-clay" aria-hidden="true" />
               </div>
             </div>
 
             <div className="absolute -bottom-6 left-4 max-w-40 rounded-[1.25rem] border border-forest/10 bg-surface/95 p-4 text-forest shadow-soft backdrop-blur sm:left-0">
               <p className="font-display text-lg italic leading-snug">
-                &ldquo;Slow beauty, made by hand.&rdquo;
+                &ldquo;Everything you love, in one place.&rdquo;
               </p>
             </div>
           </Reveal>
@@ -85,16 +85,16 @@ export function StorySection() {
               Our story
             </p>
             <h2 className="mt-4 max-w-lg font-display text-4xl font-medium leading-[1.05] text-forest sm:text-5xl lg:text-6xl">
-              Made slowly. Made with intention.
+              One store. Everything you need.
             </h2>
             <p className="mt-7 max-w-lg text-base leading-8 text-ink/60">
-              Sharon Glow Boutique began with a simple belief: the best beauty rituals feel
-              personal, gentle, and rooted in nature. We blend plant-powered oils that
-              bring you back to yourself, one quiet moment at a time.
+              Sharon Glow Boutique began as a small beauty counter and grew into a complete
+              online store. Today we bring together trusted electronics, women&apos;s bags,
+              shoes, fashion, beauty oils and home essentials in one easy checkout.
             </p>
             <p className="mt-4 max-w-lg text-base leading-8 text-ink/60">
-              No complicated routines. No unnecessary promises. Just beautiful,
-              effective nourishment for your skin, hair, and body.
+              No endless searching. No unnecessary steps. Just carefully selected products,
+              fair prices and delivery you can count on.
             </p>
           </Reveal>
 

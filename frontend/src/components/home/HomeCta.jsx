@@ -39,14 +39,14 @@ export function HomeCta() {
 
           <p className="relative inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-ivory/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-ivory/80 backdrop-blur-sm">
             <Sparkles className="size-3.5 animate-float" aria-hidden="true" />
-            Your daily dose of glow
+            One cart. Everything you love.
           </p>
           <h2 className="relative mx-auto mt-6 max-w-2xl font-display text-4xl font-medium leading-tight text-ivory sm:text-5xl lg:text-6xl">
-            Make space for a little more{' '}
-            <span className="italic text-gold-light">softness.</span>
+            Make room for more of what you{' '}
+            <span className="italic text-gold-light">love.</span>
           </h2>
           <p className="relative mx-auto mt-5 max-w-lg text-sm leading-7 text-ivory/75 sm:text-base">
-            Create an account to save your favourite rituals, follow your orders, and make
+            Create an account to save your favourites, follow your orders, and make
             checkout effortless.
           </p>
 
@@ -79,7 +79,7 @@ export function HomeCta() {
               ))}
             </div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ivory/60">
-              Join 2,400+ people building their ritual
+              Join 2,400+ happy shoppers
             </p>
           </div>
         </div>

@@ -1,4 +1,14 @@
-import { User, verifyPassword } from '../models/user.model.js';
+import { randomBytes } from 'node:crypto';
+import { env } from '../config/env.js';
+import {
+  User,
+  passwordNeedsRehash,
+  verifyPassword,
+} from '../models/user.model.js';
+import {
+  buildGoogleAuthUrl,
+  exchangeCodeForProfile,
+} from '../services/google.service.js';
 import { recordActivity } from '../services/activityLog.service.js';
 import {
   clearAuthCookie,
@@ -7,6 +17,28 @@ import {
 } from '../services/token.service.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+
+const GOOGLE_STATE_COOKIE = 'bom_google_state';
+const GOOGLE_STATE_COOKIE_PATH = '/api/v1/auth/google';
+
+function googleStateCookieOptions() {
+  return {
+    httpOnly: true,
+    secure: env.isProduction,
+    sameSite: 'lax',
+    path: GOOGLE_STATE_COOKIE_PATH,
+  };
+}
+
+function clientRedirectUrl(params) {
+  const url = new URL(env.clientUrls[0] || 'http://localhost:5173');
+
+  for (const [key, value] of Object.entries(params)) {
+    url.searchParams.set(key, value);
+  }
+
+  return url.toString();
+}
 
 function withoutPassword(user) {
   const { password: _password, ...safeUser } = user;
@@ -58,6 +90,10 @@ export const login = asyncHandler(async (req, res) => {
     throw new ApiError(401, 'Invalid email or password');
   }
 
+  if (!user.password) {
+    throw new ApiError(401, 'This account signs in with Google. Use "Continue with Google" instead.');
+  }
+
   const passwordMatches = await verifyPassword(password, user.password);
 
   if (!passwordMatches) {
@@ -71,6 +107,16 @@ export const login = asyncHandler(async (req, res) => {
 
   if (!user.isActive) {
     throw new ApiError(403, 'This account has been deactivated. Please contact support.');
+  }
+
+  // Upgrade hashes created with the old, slower work factor so the next sign-in
+  // is fast. A failure here must not block a valid sign-in.
+  if (passwordNeedsRehash(user.password)) {
+    try {
+      await User.setPassword(user._id, password);
+    } catch {
+      // Ignore: the current password still works.
+    }
   }
 
   await User.recordLogin(user._id);
@@ -90,6 +136,100 @@ export const login = asyncHandler(async (req, res) => {
     message: 'Welcome back',
     data: { user: withoutPassword(user) },
   });
+});
+
+// Starts the Google OAuth 2.0 flow: the sign-in button simply links here.
+// The one-time `state` value is kept in an httpOnly cookie so the callback can
+// confirm the response belongs to this browser session.
+export const googleRedirect = asyncHandler(async (_req, res) => {
+  if (!env.google.isConfigured) {
+    throw new ApiError(503, 'Sign in with Google is not configured yet');
+  }
+
+  const state = randomBytes(32).toString('hex');
+
+  res.cookie(GOOGLE_STATE_COOKIE, state, {
+    ...googleStateCookieOptions(),
+    maxAge: 10 * 60 * 1000,
+  });
+
+  res.redirect(buildGoogleAuthUrl({ state, redirectUri: env.google.redirectUri }));
+});
+
+export const googleCallback = asyncHandler(async (req, res) => {
+  if (!env.google.isConfigured) {
+    throw new ApiError(503, 'Sign in with Google is not configured yet');
+  }
+
+  const { code, state, error } = req.query;
+  const expectedState = req.cookies?.[GOOGLE_STATE_COOKIE] ?? '';
+
+  res.clearCookie(GOOGLE_STATE_COOKIE, googleStateCookieOptions());
+
+  if (error) {
+    res.redirect(clientRedirectUrl({ google_error: 'Google sign-in was cancelled' }));
+    return;
+  }
+
+  if (
+    typeof code !== 'string' ||
+    !code ||
+    typeof state !== 'string' ||
+    !state ||
+    state !== expectedState
+  ) {
+    res.redirect(
+      clientRedirectUrl({ google_error: 'Google sign-in could not be verified. Please try again.' }),
+    );
+    return;
+  }
+
+  let profile;
+
+  try {
+    profile = await exchangeCodeForProfile({ code, redirectUri: env.google.redirectUri });
+  } catch (err) {
+    if (!(err instanceof ApiError)) {
+      throw err;
+    }
+
+    res.redirect(clientRedirectUrl({ google_error: err.message }));
+    return;
+  }
+
+  let user = await User.findByGoogleId(profile.googleId);
+
+  if (!user) {
+    const existingUser = await User.findByEmail(profile.email);
+
+    // An email/password account with the same address keeps working: Google is
+    // linked to it instead of creating a second account with the same email.
+    user = existingUser
+      ? await User.linkGoogleAccount(existingUser._id, profile)
+      : await User.createGoogleUser(profile);
+  }
+
+  if (!user.isActive) {
+    res.redirect(
+      clientRedirectUrl({
+        google_error: 'This account has been deactivated. Please contact support.',
+      }),
+    );
+    return;
+  }
+
+  await User.recordLogin(user._id);
+
+  const token = signAccessToken(user);
+  setAuthCookie(res, token);
+
+  await recordActivity({
+    userId: user._id,
+    action: 'auth.login_google',
+    req,
+  });
+
+  res.redirect(clientRedirectUrl({ google: 'success' }));
 });
 
 export const logout = asyncHandler(async (_req, res) => {

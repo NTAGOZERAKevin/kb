@@ -10,7 +10,7 @@ import { StorySection } from '../components/home/StorySection.jsx';
 import { VisitSection } from '../components/home/VisitSection.jsx';
 
 export default function Home() {
-  useDocumentTitle('Nourish Your Natural Glow');
+  useDocumentTitle('Everything You Love, Delivered');
 
   return (
     <>

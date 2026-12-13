@@ -5,8 +5,8 @@ import { BrandMark, Logo } from '../layout/Logo.jsx';
 const memberBenefits = [
   {
     icon: Sparkles,
-    title: 'Early access to small-batch drops',
-    copy: 'New oils and limited rituals before anyone else.',
+    title: 'Early access to new arrivals',
+    copy: 'Fresh tech, fashion and beauty drops before anyone else.',
   },
   {
     icon: Package,
@@ -16,7 +16,7 @@ const memberBenefits = [
   {
     icon: ShieldCheck,
     title: 'Your orders, tracked in one place',
-    copy: 'Follow every ritual from bag to doorstep.',
+    copy: 'Follow every order from cart to doorstep.',
   },
 ];
 
@@ -162,7 +162,7 @@ export function AuthShell({ eyebrow, title, subtitle, children, footer }) {
 
             <div>
               <p className="max-w-sm font-display text-3xl font-medium leading-[1.12] text-ivory xl:text-4xl">
-                A slower kind of beauty, made from the good stuff.
+                Everything you love, gathered in one place.
               </p>
 
               <ul className="mt-7 grid gap-2.5">

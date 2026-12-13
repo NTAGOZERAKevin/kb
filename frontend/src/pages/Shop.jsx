@@ -118,11 +118,11 @@ export default function Shop() {
               The collection
             </p>
             <h1 className="mt-4 max-w-2xl font-display text-5xl font-medium leading-[0.98] sm:text-6xl">
-              Find your <span className="italic text-gold">ritual.</span>
+              Find your next <span className="italic text-gold">favourite.</span>
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-7 text-ivory/60 sm:text-base">
-              Small-batch botanical oils for face, hair, and body. Filter by ritual,
-              search by ingredient, and add your favourites to the cart.
+              Electronics, women&apos;s bags, shoes, fashion, beauty and home essentials.
+              Filter by department, search by name, and add your picks to the cart.
             </p>
           </Reveal>
         </div>
@@ -140,7 +140,7 @@ export default function Shop() {
                 type="search"
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
-                placeholder="Search oils, ingredients, categories..."
+                placeholder="Search products, brands, categories..."
                 className="w-full rounded-full border border-forest/15 bg-card py-3.5 pl-11 pr-10 text-sm outline-none transition placeholder:text-ink/35 focus:border-gold focus:ring-4 focus:ring-gold/15"
               />
               {searchInput && (
@@ -223,7 +223,7 @@ export default function Shop() {
           <div className="mt-10 grid place-items-center rounded-[2rem] border border-dashed border-forest/20 bg-surface px-6 py-20 text-center">
             <PackageSearch className="size-10 text-forest/30" aria-hidden="true" />
             <h2 className="mt-4 font-display text-2xl font-medium text-forest">
-              No oils matched your search.
+              No products matched your search.
             </h2>
             <p className="mt-2 max-w-sm text-sm text-ink/50">
               Try a different category or clear your search to see the full collection.

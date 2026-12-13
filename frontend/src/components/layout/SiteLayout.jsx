@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { BackToTop, ScrollProgress } from '../ui/ScrollProgress.jsx';
 import { SupportAssistant } from '../assistant/SupportAssistant.jsx';
+import { FirstOrderNotice } from '../onboarding/FirstOrderNotice.jsx';
 import { Footer } from './Footer.jsx';
 import { Navbar } from './Navbar.jsx';
 
@@ -20,6 +21,7 @@ export function SiteLayout() {
       </main>
       <Footer />
       <BackToTop />
+      <FirstOrderNotice />
       <SupportAssistant />
     </div>
   );

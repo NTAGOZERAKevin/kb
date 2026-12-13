@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   CreditCard,
-  Droplets,
   Info,
   MessageSquare,
   PackageSearch,
   RotateCcw,
   Send,
+  ShoppingBag,
   Truck,
   X,
 } from 'lucide-react';
@@ -15,10 +15,10 @@ import { siteConfig } from '../../config/site.js';
 import { getErrorMessage } from '../../utils/getErrorMessage.js';
 
 const GREETING =
-  "Hi, I'm the Sharon Glow assistant. Ask me about our oils, delivery, payment or how ordering works.";
+  "Hi, I'm the Sharon Glow assistant. Ask me about our products, delivery, payment or how ordering works.";
 
 const CAPABILITIES = [
-  { label: 'Shop oils', question: 'What oils do you sell?', icon: Droplets },
+  { label: 'Shop products', question: 'What products do you sell?', icon: ShoppingBag },
   { label: 'Delivery', question: 'How much is delivery?', icon: Truck },
   { label: 'Payment', question: 'How do I pay?', icon: CreditCard },
   { label: 'Orders', question: 'Track my order', icon: PackageSearch },
@@ -331,7 +331,7 @@ export function SupportAssistant() {
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 maxLength={800}
-                placeholder="Ask about an oil, delivery or an order"
+                placeholder="Ask about a product, delivery or an order"
                 aria-label="Your question"
                 className="min-w-0 flex-1 bg-transparent px-2.5 py-1.5 text-sm text-white placeholder:text-white/35 focus:outline-none"
               />

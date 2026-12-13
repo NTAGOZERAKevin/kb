@@ -1,206 +1,157 @@
-import { ArrowDownRight, ArrowRight, Leaf, ShieldCheck, Sparkles, Star } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, BadgeCheck, ShieldCheck, Star, Truck } from 'lucide-react';
 import { AnimatedNumber } from '../ui/AnimatedNumber.jsx';
 import { Button } from '../ui/Button.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
-import { useTilt } from '../../hooks/useTilt.js';
 import { siteConfig } from '../../config/site.js';
 import { SocialIcon } from '../ui/SocialIcon.jsx';
 
 const headline = [
-  { text: 'Your', delay: 40 },
-  { text: 'skin', delay: 110 },
-  { text: 'knows', delay: 180 },
-  { text: 'how', delay: 250 },
-  { text: 'to', delay: 320 },
+  { text: 'Everything', delay: 40 },
+  { text: 'you', delay: 110 },
+  { text: 'love,', delay: 180 },
 ];
 
 const promises = [
-  { icon: Leaf, label: 'Plant-powered' },
-  { icon: Sparkles, label: 'Small-batch' },
-  { icon: ShieldCheck, label: 'Dermatologist tested' },
+  { icon: BadgeCheck, label: 'Genuine products' },
+  { icon: Truck, label: 'Fast delivery' },
+  { icon: ShieldCheck, label: 'Secure checkout' },
 ];
 
 const stats = [
-  { value: 2400, suffix: '+', label: 'Rituals delivered' },
+  { value: 5000, suffix: '+', label: 'Products in store' },
   { value: 4.9, decimals: 1, suffix: '/5', label: 'Average rating' },
-  { value: 100, suffix: '%', label: 'Botanical oils' },
+  { value: 27, suffix: '', label: 'Departments' },
 ];
 
 const ticker = [
-  'Cold-pressed botanicals',
-  'Made in small batches',
+  'Electronics · Fashion · Beauty · Home',
   'Free delivery over RWF 50,000',
-  'Cruelty-free, always',
-  'Handwritten notes in every order',
-  'Crafted in Kigali, Rwanda',
+  'Genuine products, quality checked',
+  'Secure checkout',
+  'Delivered across Rwanda',
+  'New arrivals every week',
 ];
 
 export function Hero() {
-  const tiltProps = useTilt({ max: 6, scale: 1.02 });
-
   return (
     <section className="relative isolate overflow-hidden bg-forest text-ivory">
-      <div className="pointer-events-none absolute -left-40 -top-24 size-[34rem] rounded-full bg-gold/20 blur-[110px] animate-aurora" />
-      <div className="pointer-events-none absolute -right-32 top-10 size-[30rem] rounded-full bg-clay/25 blur-[110px] animate-aurora [animation-delay:-6s]" />
-      <div className="pointer-events-none absolute bottom-[-12rem] left-1/3 size-[26rem] rounded-full bg-moss/35 blur-[100px] animate-aurora [animation-delay:-12s]" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:radial-gradient(#fdf8f6_1px,transparent_1px)] [background-size:24px_24px]" />
-
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-8 lg:pb-24 lg:pt-16">
-        <div>
-          <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] text-gold">
-            <span className="relative grid size-2 place-items-center">
-              <span className="absolute size-2 rounded-full bg-gold animate-pulse-dot" />
-            </span>
-            Rooted in nature · Kigali, Rwanda
-          </p>
-
-          <h1 className="mt-7 max-w-2xl font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.01em] sm:text-[3.25rem] lg:text-[4rem]">
-            <span className="flex flex-wrap items-baseline gap-x-[0.28em] gap-y-1">
-              {headline.map((word) => (
+      <div className="relative isolate overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="/images/hero-banner.jpg"
+            alt="A shopper using her phone with Kigali city views, a Rwanda flag and shelves of bags, phones, perfumes and shoes behind her"
+            width="1344"
+            height="736"
+            fetchPriority="high"
+            decoding="async"
+            className="size-full object-cover object-[68%_center]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-forest/95 via-forest/80 to-forest/95 lg:hidden"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 hidden bg-[linear-gradient(90deg,#3c0b3d_0%,rgba(60,11,61,0.94)_32%,rgba(60,11,61,0.72)_48%,rgba(60,11,61,0.32)_64%,rgba(60,11,61,0.06)_80%,transparent_100%)] lg:block"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 opacity-[0.05] [background-image:radial-gradient(#fdf8f6_1px,transparent_1px)] [background-size:24px_24px]"
+          />
+        </div>
+  
+        <div className="relative mx-auto flex min-h-[26rem] max-w-7xl items-center px-4 pb-12 pt-10 sm:min-h-[30rem] sm:px-6 lg:min-h-[34rem] lg:px-8 lg:pb-16 lg:pt-14">
+          <div className="max-w-xl">
+            <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] text-gold">
+              <span className="relative grid size-2 place-items-center">
+                <span className="absolute size-2 rounded-full bg-gold animate-pulse-dot" />
+              </span>
+              Your everyday store · Kigali, Rwanda
+            </p>
+  
+            <h1 className="mt-7 max-w-2xl font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.01em] sm:text-[3.25rem] lg:text-[4rem]">
+              <span className="flex flex-wrap items-baseline gap-x-[0.28em] gap-y-1">
+                {headline.map((word) => (
+                  <span
+                    key={word.text}
+                    className="word-in"
+                    style={{ animationDelay: `${word.delay}ms` }}
+                  >
+                    {word.text}
+                  </span>
+                ))}
+                <span className="word-in italic text-gold" style={{ animationDelay: '390ms' }}>
+                  delivered.
+                </span>
+              </span>
+              <span
+                className="mt-2 block word-in font-display text-[0.42em] font-normal italic leading-tight text-gold"
+                style={{ animationDelay: '470ms' }}
+              >
+                One store, endless choices.
+              </span>
+            </h1>
+  
+            <p className="mt-7 max-w-lg text-base leading-8 text-ivory/75 sm:text-lg">
+              Shop electronics, women&apos;s bags, shoes, fashion, beauty oils, home
+              essentials and much more, all in one place and delivered to your door.
+            </p>
+  
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Button href="#collection" variant="gold" size="lg" className="shine-hover">
+                Shop all products
+                <ArrowDownRight className="size-4" aria-hidden="true" />
+              </Button>
+              <Button href="#ritual-finder" variant="light" size="lg">
+                Find a gift
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Button>
+            </div>
+  
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="flex items-center gap-2">
+                {siteConfig.socials.map((social) => (
+                  <a
+                    key={social.key}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${siteConfig.name} on ${social.label}`}
+                    className="block rounded-[28%] shadow-soft transition duration-300 hover:-translate-y-1 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  >
+                    <SocialIcon name={social.key} className="size-11" />
+                  </a>
+                ))}
+              </div>
+              <div>
+                <div className="flex items-center gap-1 text-gold">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star key={index} className="size-3.5 fill-current" aria-hidden="true" />
+                  ))}
+                  <span className="ml-2 text-xs font-semibold text-ivory/80">4.9 / 5</span>
+                </div>
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-ivory/55">
+                  See every product on our socials
+                </p>
+              </div>
+            </div>
+  
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-ivory/15 pt-6">
+              {promises.map(({ icon: Icon, label }) => (
                 <span
-                  key={word.text}
-                  className="word-in"
-                  style={{ animationDelay: `${word.delay}ms` }}
+                  key={label}
+                  className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.17em] text-ivory/65 transition hover:text-ivory"
                 >
-                  {word.text}
+                  <Icon className="size-3.5 text-gold" aria-hidden="true" />
+                  {label}
                 </span>
               ))}
-              <span className="word-in italic text-gold" style={{ animationDelay: '390ms' }}>
-                glow.
-              </span>
-            </span>
-            <span
-              className="mt-2 block word-in font-display text-[0.42em] font-normal italic leading-tight text-gold"
-              style={{ animationDelay: '470ms' }}
-            >
-              Your beauty, our priority.
-            </span>
-          </h1>
-
-          <p className="mt-7 max-w-lg text-base leading-8 text-ivory/65 sm:text-lg">
-            Thoughtfully blended botanical oils for skin, hair, and body, made in small
-            batches to bring out your healthiest natural radiance.
-          </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Button href="#collection" variant="gold" size="lg" className="shine-hover">
-              Shop the collection
-              <ArrowDownRight className="size-4" aria-hidden="true" />
-            </Button>
-            <Button href="#ritual-finder" variant="light" size="lg">
-              Find your ritual
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
-          </div>
-
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <div className="flex items-center gap-2">
-              {siteConfig.socials.map((social) => (
-                <a
-                  key={social.key}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${siteConfig.name} on ${social.label}`}
-                  className="block rounded-[28%] shadow-soft transition duration-300 hover:-translate-y-1 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                >
-                  <SocialIcon name={social.key} className="size-11" />
-                </a>
-              ))}
-            </div>
-            <div>
-              <div className="flex items-center gap-1 text-gold">
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <Star key={index} className="size-3.5 fill-current" aria-hidden="true" />
-                ))}
-                <span className="ml-2 text-xs font-semibold text-ivory/80">4.9 / 5</span>
-              </div>
-              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-ivory/45">
-                See every product on our socials
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-ivory/10 pt-6">
-            {promises.map(({ icon: Icon, label }) => (
-              <span
-                key={label}
-                className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.17em] text-ivory/50 transition hover:text-ivory"
-              >
-                <Icon className="size-3.5 text-gold" aria-hidden="true" />
-                {label}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
-          <div
-            {...tiltProps}
-            className="relative transition-transform duration-300 ease-out will-change-transform"
-          >
-            <div className="absolute -inset-3 rounded-t-[15rem] rounded-b-[2.5rem] border border-gold/20" />
-            <div className="absolute -inset-8 rounded-t-[16rem] rounded-b-[3rem] border border-ivory/5" />
-            <div className="relative overflow-hidden rounded-t-[14rem] rounded-b-[2rem] bg-sand shadow-[0_40px_100px_-40px_rgba(0,0,0,0.7)]">
-              <img
-                src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1200&q=85"
-                alt="Woman enjoying a calm, natural skincare ritual"
-                className="aspect-[4/5] size-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/55 via-transparent to-transparent" />
-              <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
-                <p className="max-w-40 font-display text-xl italic leading-snug text-ivory">
-                  &ldquo;A little ritual, every day.&rdquo;
-                </p>
-                <div className="grid size-16 shrink-0 place-items-center rounded-full border border-ivory/25 bg-forest/30 text-center backdrop-blur-md">
-                  <span className="text-[8px] font-bold uppercase leading-tight tracking-[0.14em] text-ivory/80">
-                    100%
-                    <br />
-                    botanical
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute -left-8 bottom-24 hidden animate-float rounded-2xl border border-white/40 bg-surface/95 p-4 text-forest shadow-soft backdrop-blur sm:block">
-              <p className="font-display text-2xl font-semibold leading-none">98%</p>
-              <p className="mt-1 max-w-28 text-[9px] font-bold uppercase leading-relaxed tracking-[0.12em] text-ink/45">
-                saw softer skin in 4 weeks
-              </p>
-            </div>
-
-            <div className="absolute -right-6 top-16 hidden animate-float-slow rounded-2xl border border-white/40 bg-surface/95 px-4 py-3 text-forest shadow-soft backdrop-blur sm:block">
-              <div className="flex items-center gap-1 text-gold">
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <Star key={index} className="size-3 fill-current" aria-hidden="true" />
-                ))}
-              </div>
-              <p className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.14em]">
-                Loved by our community
-              </p>
-            </div>
-
-            <div className="absolute -left-6 top-6 grid size-24 place-items-center rounded-full border border-gold/25 bg-forest-dark/60 backdrop-blur-md sm:-left-10">
-              <svg viewBox="0 0 120 120" className="absolute inset-0 size-full animate-spin-slow">
-                <defs>
-                  <path
-                    id="hero-badge-circle"
-                    d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"
-                  />
-                </defs>
-                <text className="fill-gold text-[9px] font-bold uppercase">
-                  <textPath href="#hero-badge-circle" startOffset="0">
-                    Small batch · Botanical · Rwanda ·
-                  </textPath>
-                </text>
-              </svg>
-              <Sparkles className="size-5 text-gold" aria-hidden="true" />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="relative border-y border-ivory/10 bg-forest-dark/60 py-4 text-gold/85 backdrop-blur">
+      <div className="relative border-y border-ivory/10 bg-forest-dark py-4 text-gold/85">
         <Marquee items={ticker} duration={38} />
       </div>
 

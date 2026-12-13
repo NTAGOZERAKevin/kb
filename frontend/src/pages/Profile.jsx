@@ -204,8 +204,8 @@ export default function Profile() {
                 Welcome back, {firstName}.
               </h1>
               <p className="mt-3 text-sm leading-7 text-ivory/60">
-                Your rituals, orders and details all in one place. Here is everything happening
-                with your beauty collection.
+                Your orders, saved favourites and details all in one place. Here is everything
+                happening with your account.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button to="/shop" variant="gold" size="md">
@@ -246,7 +246,7 @@ export default function Profile() {
             icon={ShoppingBag}
             label="Total orders"
             value={totalOrders}
-            hint="Every ritual you have started"
+            hint="Every order you have placed"
             accent="#3c0b3d"
             delay={0}
           />
@@ -262,7 +262,7 @@ export default function Profile() {
             icon={CalendarCheck}
             label="Delivered"
             value={deliveredOrders}
-            hint="Rituals that reached your door"
+            hint="Orders that reached your door"
             accent="#7b5a7a"
             delay={140}
           />
@@ -271,7 +271,7 @@ export default function Profile() {
             label="Total spent"
             value={totalSpent}
             format={(value) => formatCurrency(value)}
-            hint="Across your beauty collection"
+            hint="Across all your orders"
             accent="#d9a63c"
             delay={210}
           />
@@ -317,7 +317,7 @@ export default function Profile() {
                   </span>
                   <p className="mt-4 font-display text-2xl text-forest">No orders yet.</p>
                   <p className="mt-1 text-sm text-ink/50">
-                    Your first ritual is one click away.
+                    Your first order is one click away.
                   </p>
                   <Button to="/shop" className="mt-5" size="sm">
                     Browse the collection
@@ -519,9 +519,9 @@ export default function Profile() {
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div className="rounded-[2rem] bg-gold/15 p-7">
             <Leaf className="size-6 text-clay" aria-hidden="true" />
-            <h2 className="mt-4 font-display text-2xl font-medium text-forest">Your next ritual</h2>
+            <h2 className="mt-4 font-display text-2xl font-medium text-forest">Your next favourite</h2>
             <p className="mt-2 text-sm leading-6 text-ink/55">
-              Explore our current oils and find the one your routine has been missing.
+              Explore the latest arrivals and find something new for your collection.
             </p>
             <a
               href="/#collection"

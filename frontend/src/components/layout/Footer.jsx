@@ -14,14 +14,14 @@ export function Footer() {
           <div>
             <Logo light />
             <p className="mt-6 max-w-xs text-sm leading-7 text-ivory/60">
-              Small-batch botanical oils made to bring out your natural glow, without
-              compromise.
+              Electronics, fashion, bags, shoes, beauty and home essentials, gathered in
+              one trusted store and delivered to your door.
             </p>
             <p className="mt-6 font-script text-3xl leading-snug text-gold/90">
-              Your beauty, our priority.
+              Everything you love, delivered.
             </p>
             <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.22em] text-ivory/35">
-              Premium oils &middot; Perfumes &middot; Self-care
+              Electronics &middot; Fashion &middot; Beauty &middot; Home
             </p>
           </div>
 
@@ -44,6 +44,11 @@ export function Footer() {
                 <a className="transition hover:text-gold" href="/#reviews">
                   Customer reviews
                 </a>
+              </li>
+              <li>
+                <Link className="transition hover:text-gold" to="/how-to-order">
+                  How to order
+                </Link>
               </li>
               <li>
                 <a className="transition hover:text-gold" href="/#visit">

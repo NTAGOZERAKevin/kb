@@ -13,7 +13,7 @@ export default function Login() {
   return (
     <AuthShell
       eyebrow="Welcome back"
-      title="Sign in to your glow."
+      title="Welcome back."
       subtitle="Pick up right where you left off — your cart, saved addresses and order history are waiting."
       footer={
         <>

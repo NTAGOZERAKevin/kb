@@ -5,34 +5,34 @@ import { Reveal } from '../ui/Reveal.jsx';
 
 const faqs = [
   {
-    question: 'How quickly do the oils absorb?',
+    question: 'How long does delivery take?',
     answer:
-      'Our face and body oils are blended with lightweight botanical carriers such as jojoba and sweet almond, so most formulas sink in within one to two minutes. Warm two or three drops between your palms and press gently into damp skin for the softest finish.',
+      'Orders within Kigali are usually delivered within one to two working days, and our express option can arrive within an hour for eligible addresses. Delivery to other parts of Rwanda takes two to four working days depending on the area.',
   },
   {
-    question: 'Are the oils suitable for sensitive skin?',
+    question: 'Do you deliver outside Kigali?',
     answer:
-      'Every blend is fragrance-light, cruelty-free and dermatologist tested. If your skin is reactive, start with a patch test on your inner arm and use the oil every other evening for the first week before building up to daily use.',
+      'Yes. We deliver across Rwanda, with free delivery on orders over RWF 50,000. Choose your area at checkout to see the fee and timing. For addresses outside the listed areas, contact us and we will arrange a courier quote.',
   },
   {
-    question: 'How do I build a routine with three oils?',
+    question: 'Are your products genuine?',
     answer:
-      'A simple ritual works best: face oil after cleansing at night, scalp oil once a week before washing, and body oil while your skin is still slightly damp after a shower. Our ritual finder can suggest where to start.',
+      'Every item is sourced from trusted suppliers and checked before it is packed. Electronics come with their standard accessories, and beauty products are stored and handled as recommended by the maker.',
   },
   {
-    question: 'Do you deliver outside Rwanda?',
+    question: 'What payment methods do you accept?',
     answer:
-      'We currently deliver across Rwanda, with free delivery on orders over RWF 50,000. Regional and international shipping is available on request — write to us and we will arrange a courier quote for your address.',
-  },
-  {
-    question: 'How are the oils made?',
-    answer:
-      'Each batch is cold-pressed, blended by hand in small quantities and rested before bottling. That means fresher oils, a shorter ingredient list, and no filler. Because batches are small, packaging may vary slightly from one order to the next.',
+      'You can pay by MTN Mobile Money, Airtel Money, Visa or Mastercard, or cash on delivery. Payment details and the exact steps are shown at checkout and on your order confirmation.',
   },
   {
     question: 'What if a product does not suit me?',
     answer:
-      'Reach out within 14 days of delivery and we will help you find a better match or arrange a return for unopened bottles. Your ritual should feel right, so we keep the process simple and personal.',
+      'Reach out within 14 days of delivery with your order number and we will help you find a better match or arrange a return for unused items in their original packaging. Some personal-care items cannot be returned once opened.',
+  },
+  {
+    question: 'How do I track my order?',
+    answer:
+      'Sign in and open My Orders to follow each order from confirmation to delivery. You will also receive updates by email as your order is packed and dispatched.',
   },
 ];
 
@@ -50,14 +50,14 @@ export function FaqSection() {
             Questions, answered with care.
           </h2>
           <p className="mt-5 max-w-sm text-sm leading-7 text-ink/55">
-            Everything about textures, routines, and delivery. If something is still
+            Everything about products, delivery and returns. If something is still
             unclear, a real person is one message away.
           </p>
 
           <div className="mt-8 rounded-[1.75rem] border border-forest/10 bg-card p-6 shadow-[0_20px_60px_-40px_rgba(34,4,33,0.6)]">
             <p className="font-display text-2xl text-forest">Still curious?</p>
             <p className="mt-2 text-sm leading-6 text-ink/55">
-              Tell us about your skin and we will reply within one working day.
+              Tell us what you need and we will reply within one working day.
             </p>
             <Link
               to="/#contact"

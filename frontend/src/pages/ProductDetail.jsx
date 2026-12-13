@@ -112,7 +112,7 @@ export default function ProductDetail() {
       const productReviews = await productService.reviews(product._id);
       setReviews(productReviews);
       setReviewForm({ rating: 5, comment: '' });
-      setReviewNotice('Thank you for sharing your ritual.');
+      setReviewNotice('Thank you for sharing your review.');
     } catch (requestError) {
       setReviewError(getErrorMessage(requestError, 'We could not save your review.'));
     } finally {
@@ -177,7 +177,7 @@ export default function ProductDetail() {
           )}
           <div className="absolute -bottom-4 right-6 flex items-center gap-2 rounded-full bg-surface px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-forest shadow-soft">
             <ShieldCheck className="size-3.5 text-clay" aria-hidden="true" />
-            100% botanical
+            Quality checked
           </div>
         </Reveal>
 
@@ -324,7 +324,7 @@ export default function ProductDetail() {
             </div>
 
             <div className="rounded-2xl bg-sand/50 p-6">
-              <h3 className="font-display text-2xl font-medium text-forest">Share your ritual</h3>
+              <h3 className="font-display text-2xl font-medium text-forest">Share your review</h3>
               {user ? (
                 <form onSubmit={handleReviewSubmit} className="mt-4 space-y-4">
                   {reviewError && <Alert>{reviewError}</Alert>}
@@ -358,7 +358,7 @@ export default function ProductDetail() {
                     }
                     rows={4}
                     maxLength={500}
-                    placeholder="What did this oil do for your routine?"
+                    placeholder="What did you like about this product?"
                     className="w-full rounded-2xl border border-forest/15 bg-card px-4 py-3 text-sm outline-none transition placeholder:text-ink/35 focus:border-gold focus:ring-4 focus:ring-gold/15"
                     required
                   />
@@ -369,7 +369,7 @@ export default function ProductDetail() {
               ) : (
                 <div className="mt-4">
                   <p className="text-sm leading-6 text-ink/55">
-                    Sign in to leave a review and save your favourite oils.
+                    Sign in to leave a review and save your favourite products.
                   </p>
                   <Button type="button" onClick={() => openLogin()} className="mt-4 w-full">
                     Sign in to review

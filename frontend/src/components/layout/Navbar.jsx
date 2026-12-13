@@ -12,7 +12,7 @@ import { Logo } from './Logo.jsx';
 
 const navigation = [
   { label: 'Shop', href: '/shop' },
-  { label: 'Ritual Finder', href: '/#ritual-finder' },
+  { label: 'Gift Finder', href: '/#ritual-finder' },
   { label: 'Our Story', href: '/#story' },
   { label: 'Contact', href: '/#contact' },
 ];

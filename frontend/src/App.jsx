@@ -9,6 +9,7 @@ import { ProtectedRoute } from './routes/ProtectedRoute.jsx';
 import { ScrollToTop } from './routes/ScrollToTop.jsx';
 
 const Home = lazy(() => import('./pages/Home.jsx'));
+const HowToOrder = lazy(() => import('./pages/HowToOrder.jsx'));
 const Shop = lazy(() => import('./pages/Shop.jsx'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail.jsx'));
 const Cart = lazy(() => import('./pages/Cart.jsx'));
@@ -94,6 +95,7 @@ export default function App() {
 
         <Route element={<SiteLayout />}>
           <Route index element={<Home />} />
+          <Route path="/how-to-order" element={<HowToOrder />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/shop/:slug" element={<ProductDetail />} />
           <Route path="/cart" element={<Cart />} />

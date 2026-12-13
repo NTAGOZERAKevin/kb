@@ -61,9 +61,9 @@ export default function Register() {
 
   return (
     <AuthShell
-      eyebrow="Join the ritual"
+      eyebrow="Join the boutique"
       title="Create your account."
-      subtitle="A little more ease, a little more glow. Start by telling us who you are."
+      subtitle="A little more ease, a little more choice. Start by telling us who you are."
       footer={
         <>
           Already have an account?{' '}

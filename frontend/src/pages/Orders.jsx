@@ -111,7 +111,7 @@ export default function Orders() {
               Order history
             </p>
             <h1 className="mt-3 font-display text-4xl font-medium text-forest sm:text-5xl">
-              Your rituals, on their way.
+              Your orders, on their way.
             </h1>
             <p className="mt-3 max-w-lg text-sm leading-7 text-ink/55">
               Follow every order from the moment it is placed until it reaches your door.
@@ -150,7 +150,7 @@ export default function Orders() {
             </span>
             <h2 className="mt-5 font-display text-3xl font-medium text-forest">No orders yet.</h2>
             <p className="mt-2 max-w-sm text-sm text-ink/50">
-              Your first ritual is one click away. Explore the collection to get started.
+              Your first order is one click away. Explore the collection to get started.
             </p>
             <Button to="/shop" className="mt-6">
               Browse the collection
